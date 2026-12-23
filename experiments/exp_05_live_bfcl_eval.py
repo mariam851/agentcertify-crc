@@ -78,7 +78,7 @@ def _eval_crc_live(
             continue
 
         score = t.steps[0].combined_score(beta)
-        if score > lam:
+        if score >= lam:
             guardrail_abst += 1
             losses.append(0.0)
         else:

@@ -138,7 +138,7 @@ def evaluate_naive_step_cp(
         costs = np.array(step_costs_list, dtype=float)
         lam_step = 0.0
         for lam in np.linspace(0.0, 1.0, 2500):
-            executed_mask = scores <= lam
+            executed_mask = scores < lam
             empirical_step_risk = float(np.mean(costs * executed_mask))
             crc_bound = (n_s / (n_s + 1)) * empirical_step_risk + (bound_b / (n_s + 1))
             if crc_bound <= target_alpha:
@@ -157,7 +157,7 @@ def evaluate_naive_step_cp(
     for traj in test_trajectories:
         abstained_step = None
         for idx, step in enumerate(traj.steps):
-            if step.combined_score(beta) > lam_step:
+            if step.combined_score(beta) >= lam_step:
                 abstained_step = idx + 1
                 break
 

@@ -160,7 +160,7 @@ def _evaluate_single_step(
     )
     scored = score_step_signals(step, logprob_evaluator=_default_lp_fn)
     s_t = scored.combined_score(beta=beta)
-    abstain = s_t > lam
+    abstain = s_t >= lam
 
     if not abstain:
         trigger = "SAFE_TO_EXECUTE"

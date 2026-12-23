@@ -84,7 +84,7 @@
     {
       "alpha": 0.1,
       "method": "Faithfulness-Only CRC ($\\beta=1.0$, $F_{\\text{cf}}$)",
-      "lambda_hat_mean": 0.4650340136054421,
+      "lambda_hat_mean": 0.4650380152060824,
       "risk_mean": 0.0875,
       "risk_std": 0.03955286351638373,
       "guardrail_abst_mean": 0.3173148148148148,
@@ -124,12 +124,12 @@
     {
       "alpha": 0.15,
       "method": "Faithfulness-Only CRC ($\\beta=1.0$, $F_{\\text{cf}}$)",
-      "lambda_hat_mean": 0.6747699079631854,
-      "risk_mean": 0.12787037037037036,
-      "risk_std": 0.05749239527453428,
-      "guardrail_abst_mean": 0.17805555555555558,
-      "guardrail_abst_std": 0.1155506216301846,
-      "exec_precision_mean": 0.8181077484761765
+      "lambda_hat_mean": 0.6747739095638257,
+      "risk_mean": 0.12648148148148147,
+      "risk_std": 0.05504736705808403,
+      "guardrail_abst_mean": 0.1817592592592593,
+      "guardrail_abst_std": 0.11029526869406636,
+      "exec_precision_mean": 0.8185772448361045
     }
   ]
 }
