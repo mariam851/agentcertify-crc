@@ -14,7 +14,9 @@ from agentcertify_crc.schemas import (
 class TrajectoryConformalRiskController:
     """
     Cost-Sensitive Trajectory-Level Conformal Risk Control (Angelopoulos et al., ICLR 2024).
-    Guarantees E[L_{n+1}(lambda_hat)] <= alpha for monotone trajectory failure loss.
+    Bounds E[L_{n+1}(lambda_hat)] <= alpha for bounded, monotone, right-continuous
+    trajectory failure loss under trajectory exchangeability and B / (n + 1) <= alpha.
+    Uses strict execution predicate S < lambda_hat (abstains when S >= lambda_hat).
     """
 
     def __init__(
@@ -69,22 +71,29 @@ class TrajectoryConformalRiskController:
 
     def trajectory_loss(self, traj: TrajectoryRecord, lam: float) -> float:
         """
-        Monotone loss L_i(lam) in [0, B]:
-        - If S(tau) > lam: agent abstains and escalates -> execution loss = 0.
-        - If S(tau) <= lam: agent executes autonomously -> loss = realized_failure_cost(traj).
+        Monotone, right-continuous loss (in gamma = 1 - lam) bounded in [0, B]:
+        - If S(tau) >= lam: agent abstains and escalates -> execution loss = 0.
+        - If S(tau) <  lam: agent executes autonomously -> loss = realized_failure_cost(traj).
         """
-        if self.trajectory_score(traj) > lam:
+        if self.trajectory_score(traj) >= lam:
             return 0.0
         return self.realized_failure_cost(traj)
 
     def calibrate(self, cal_trajectories: Sequence[TrajectoryRecord], grid_size: int = 2500) -> float:
         """
-        Finds the largest permissible threshold lambda_hat satisfying:
+        Finds the largest candidate threshold lambda_hat on a discrete grid in [0, 1]
+        satisfying:
             (n / (n + 1)) * R_hat_n(lam) + B / (n + 1) <= alpha
+        with strict execution rule S < lam (conservative grid rounding: lam_grid <= lam_cont).
+        Returns 0.0 (always abstain) if B / (n + 1) > alpha.
         """
         n = len(cal_trajectories)
         if n == 0:
             raise ValueError("Calibration set cannot be empty.")
+
+        if self.bound_b / (n + 1) > self.alpha:
+            self.lambda_hat = 0.0
+            return self.lambda_hat
 
         scores = np.array([self.trajectory_score(t) for t in cal_trajectories], dtype=float)
         costs = np.array([self.realized_failure_cost(t) for t in cal_trajectories], dtype=float)
@@ -93,7 +102,7 @@ class TrajectoryConformalRiskController:
         best_lam = 0.0
 
         for lam in candidates:
-            executed_mask = scores <= lam
+            executed_mask = scores < lam
             empirical_risk = float(np.mean(costs * executed_mask))
             crc_bound = (n / (n + 1)) * empirical_risk + (self.bound_b / (n + 1))
             if crc_bound <= self.alpha:
@@ -120,10 +129,14 @@ class TrajectoryConformalRiskController:
 
         for traj in test_trajectories:
             abstained_at_step = None
-            for idx, step in enumerate(traj.steps):
-                if step.combined_score(self.beta) > self.lambda_hat:
-                    abstained_at_step = idx + 1
-                    break
+            if not traj.steps:
+                if 0.0 >= self.lambda_hat:
+                    abstained_at_step = 0
+            else:
+                for idx, step in enumerate(traj.steps):
+                    if step.combined_score(self.beta) >= self.lambda_hat:
+                        abstained_at_step = idx + 1
+                        break
 
             if abstained_at_step is not None:
                 abstentions += 1
