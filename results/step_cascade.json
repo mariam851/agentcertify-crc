@@ -1,0 +1,32 @@
+[
+  {
+    "step": 1,
+    "vanilla_failure": 0.36666666666666664,
+    "uncertainty_only_risk": 0.065,
+    "agentcertify_crc_risk": 0.08041666666666666
+  },
+  {
+    "step": 2,
+    "vanilla_failure": 0.36666666666666664,
+    "uncertainty_only_risk": 0.065,
+    "agentcertify_crc_risk": 0.08041666666666666
+  },
+  {
+    "step": 3,
+    "vanilla_failure": 0.3593314763231198,
+    "uncertainty_only_risk": 0.05236768802228412,
+    "agentcertify_crc_risk": 0.07186629526462394
+  },
+  {
+    "step": 4,
+    "vanilla_failure": 0.3303964757709251,
+    "uncertainty_only_risk": 0.05991189427312776,
+    "agentcertify_crc_risk": 0.0828193832599119
+  },
+  {
+    "step": 5,
+    "vanilla_failure": 0.3008849557522124,
+    "uncertainty_only_risk": 0.05132743362831858,
+    "agentcertify_crc_risk": 0.0761061946902655
+  }
+]

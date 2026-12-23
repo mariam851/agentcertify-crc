@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\caption{Trajectory-level risk control performance across target risk levels $\alpha$ (mean $\pm$ std over 100 splits).}
+\label{tab:main_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Method & Target $\alpha$ & Empirical Risk $\downarrow$ & Abstention Rate $\downarrow$ & Auto. Precision $\uparrow$ & Write Error $\downarrow$ & Avg. Steps \\
+\midrule
+Vanilla Agent & 0.05 & 0.259 $\pm$ 0.013 & 0.000 $\pm$ 0.000 & 0.618 & 0.228 & 3.44 \\
+Uncalibrated Token-NLL & 0.05 & 0.106 $\pm$ 0.008 & 0.217 $\pm$ 0.012 & 0.789 & 0.091 & 2.90 \\
+Naive Step-Level CP & 0.05 & 0.118 $\pm$ 0.018 & 0.201 $\pm$ 0.018 & 0.774 & 0.102 & 3.05 \\
+Uncertainty-Only CRC (beta=0) & 0.05 & \textbf{0.047 $\pm$ 0.012} & 0.845 $\pm$ 0.038 & 0.538 & 0.041 & 1.72 \\
+AgentCertify-CRC (beta=0.5) & 0.05 & \textbf{0.047 $\pm$ 0.014} & 0.307 $\pm$ 0.022 & 0.891 & 0.040 & 2.92 \\
+Vanilla Agent & 0.10 & 0.260 $\pm$ 0.012 & 0.000 $\pm$ 0.000 & 0.616 & 0.229 & 3.43 \\
+Uncalibrated Token-NLL & 0.10 & 0.105 $\pm$ 0.009 & 0.219 $\pm$ 0.012 & 0.789 & 0.090 & 2.89 \\
+Naive Step-Level CP & 0.10 & 0.260 $\pm$ 0.012 & 0.000 $\pm$ 0.000 & 0.616 & 0.229 & 3.43 \\
+Uncertainty-Only CRC (beta=0) & 0.10 & \textbf{0.096 $\pm$ 0.021} & 0.460 $\pm$ 0.156 & 0.715 & 0.083 & 2.54 \\
+AgentCertify-CRC (beta=0.5) & 0.10 & \textbf{0.095 $\pm$ 0.022} & 0.235 $\pm$ 0.025 & 0.806 & 0.082 & 2.97 \\
+Vanilla Agent & 0.15 & 0.262 $\pm$ 0.011 & 0.000 $\pm$ 0.000 & 0.615 & 0.231 & 3.43 \\
+Uncalibrated Token-NLL & 0.15 & \textbf{0.106 $\pm$ 0.008} & 0.220 $\pm$ 0.011 & 0.788 & 0.091 & 2.89 \\
+Naive Step-Level CP & 0.15 & 0.262 $\pm$ 0.011 & 0.000 $\pm$ 0.000 & 0.615 & 0.231 & 3.43 \\
+Uncertainty-Only CRC (beta=0) & 0.15 & \textbf{0.148 $\pm$ 0.027} & 0.160 $\pm$ 0.027 & 0.733 & 0.129 & 3.11 \\
+AgentCertify-CRC (beta=0.5) & 0.15 & \textbf{0.148 $\pm$ 0.027} & 0.163 $\pm$ 0.027 & 0.736 & 0.130 & 3.14 \\
+\bottomrule
+\end{tabular}}
+\end{table}

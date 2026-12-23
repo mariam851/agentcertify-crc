@@ -1,0 +1,17 @@
+benchmarks:
+  bfcl:
+    name: "BFCL-Multi-Turn"
+    categories: ["base", "missing_param", "missing_func", "long_context"]
+    n_samples: 800
+    calibration_ratio: 0.40
+    raw_path: "data/raw/bfcl_multi_turn.jsonl"
+    processed_path: "data/processed/bfcl_Qwen2.5-7B-Instruct.jsonl"
+
+  tau_retail:
+    name: "tau-bench-retail"
+    categories: ["tau_retail_exchange", "tau_retail_cancel", "tau_retail_modify"]
+    n_samples: 460
+    calibration_ratio: 0.40
+    pass_k_values: [1, 2, 4, 8]
+    raw_path: "data/raw/tau_retail.jsonl"
+    processed_path: "data/processed/tau_retail_Qwen2.5-7B-Instruct.jsonl"

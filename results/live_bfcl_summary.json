@@ -1,0 +1,135 @@
+{
+  "signals": {
+    "n_total": 180,
+    "n_executed": 153,
+    "n_model_abstain": 27,
+    "n_errors": 33,
+    "auroc_u": 0.5472222222222223,
+    "auroc_cf_inv": 0.6079545454545453,
+    "auroc_post_hoc": 0.31691919191919193,
+    "auroc_ft_equal": 0.443560606060606,
+    "auroc_u_plus_cf_0.5": 0.5787878787878789
+  },
+  "crc_eval": [
+    {
+      "alpha": 0.05,
+      "method": "Vanilla Qwen2.5-7B",
+      "lambda_hat_mean": 1.0,
+      "risk_mean": 0.17814814814814814,
+      "risk_std": 0.023022622619140818,
+      "guardrail_abst_mean": 0.0,
+      "guardrail_abst_std": 0.0,
+      "exec_precision_mean": 0.789734828255103
+    },
+    {
+      "alpha": 0.05,
+      "method": "Uncertainty-Only CRC ($\\beta=0$)",
+      "lambda_hat_mean": 0.025726290516206483,
+      "risk_mean": 0.040185185185185185,
+      "risk_std": 0.03126889003826272,
+      "guardrail_abst_mean": 0.5900000000000001,
+      "guardrail_abst_std": 0.08828964677919525,
+      "exec_precision_mean": 0.864376878316122
+    },
+    {
+      "alpha": 0.05,
+      "method": "AgentCertify-CRC ($\\beta=0.5$, $F_{\\text{cf}}$)",
+      "lambda_hat_mean": 0.13298919567827128,
+      "risk_mean": 0.03333333333333333,
+      "risk_std": 0.027185033807228143,
+      "guardrail_abst_mean": 0.6318518518518519,
+      "guardrail_abst_std": 0.10243201767108806,
+      "exec_precision_mean": 0.8691084754074919
+    },
+    {
+      "alpha": 0.05,
+      "method": "Faithfulness-Only CRC ($\\beta=1.0$, $F_{\\text{cf}}$)",
+      "lambda_hat_mean": 0.19739895958383355,
+      "risk_mean": 0.033148148148148156,
+      "risk_std": 0.023901805293665503,
+      "guardrail_abst_mean": 0.6123148148148148,
+      "guardrail_abst_std": 0.1402198878227161,
+      "exec_precision_mean": 0.8626107163601888
+    },
+    {
+      "alpha": 0.1,
+      "method": "Vanilla Qwen2.5-7B",
+      "lambda_hat_mean": 1.0,
+      "risk_mean": 0.18555555555555558,
+      "risk_std": 0.02297789239888311,
+      "guardrail_abst_mean": 0.0,
+      "guardrail_abst_std": 0.0,
+      "exec_precision_mean": 0.7824640273336417
+    },
+    {
+      "alpha": 0.1,
+      "method": "Uncertainty-Only CRC ($\\beta=0$)",
+      "lambda_hat_mean": 0.19559823929571832,
+      "risk_mean": 0.09611111111111109,
+      "risk_std": 0.04314814814814815,
+      "guardrail_abst_mean": 0.4025925925925925,
+      "guardrail_abst_std": 0.09639845008970953,
+      "exec_precision_mean": 0.7955817368406936
+    },
+    {
+      "alpha": 0.1,
+      "method": "AgentCertify-CRC ($\\beta=0.5$, $F_{\\text{cf}}$)",
+      "lambda_hat_mean": 0.37959583833533417,
+      "risk_mean": 0.09814814814814816,
+      "risk_std": 0.041221906091763086,
+      "guardrail_abst_mean": 0.35444444444444445,
+      "guardrail_abst_std": 0.13627843079368238,
+      "exec_precision_mean": 0.8101167519809691
+    },
+    {
+      "alpha": 0.1,
+      "method": "Faithfulness-Only CRC ($\\beta=1.0$, $F_{\\text{cf}}$)",
+      "lambda_hat_mean": 0.4650340136054421,
+      "risk_mean": 0.0875,
+      "risk_std": 0.03955286351638373,
+      "guardrail_abst_mean": 0.3173148148148148,
+      "guardrail_abst_std": 0.10142887762054509,
+      "exec_precision_mean": 0.8431271347027398
+    },
+    {
+      "alpha": 0.15,
+      "method": "Vanilla Qwen2.5-7B",
+      "lambda_hat_mean": 1.0,
+      "risk_mean": 0.1855555555555556,
+      "risk_std": 0.0253886119875761,
+      "guardrail_abst_mean": 0.0,
+      "guardrail_abst_std": 0.0,
+      "exec_precision_mean": 0.7815063714470513
+    },
+    {
+      "alpha": 0.15,
+      "method": "Uncertainty-Only CRC ($\\beta=0$)",
+      "lambda_hat_mean": 0.4959783913565426,
+      "risk_mean": 0.14166666666666666,
+      "risk_std": 0.05080794414192203,
+      "guardrail_abst_mean": 0.21879629629629632,
+      "guardrail_abst_std": 0.14564820701183148,
+      "exec_precision_mean": 0.7821284463557457
+    },
+    {
+      "alpha": 0.15,
+      "method": "AgentCertify-CRC ($\\beta=0.5$, $F_{\\text{cf}}$)",
+      "lambda_hat_mean": 0.5678551420568229,
+      "risk_mean": 0.14027777777777778,
+      "risk_std": 0.05089013894092461,
+      "guardrail_abst_mean": 0.16638888888888886,
+      "guardrail_abst_std": 0.13127562784611743,
+      "exec_precision_mean": 0.8013386084957134
+    },
+    {
+      "alpha": 0.15,
+      "method": "Faithfulness-Only CRC ($\\beta=1.0$, $F_{\\text{cf}}$)",
+      "lambda_hat_mean": 0.6747699079631854,
+      "risk_mean": 0.12787037037037036,
+      "risk_std": 0.05749239527453428,
+      "guardrail_abst_mean": 0.17805555555555558,
+      "guardrail_abst_std": 0.1155506216301846,
+      "exec_precision_mean": 0.8181077484761765
+    }
+  ]
+}

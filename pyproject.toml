@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentcertify-crc"
+version = "0.1.0"
+description = "Faithfulness-Aware Trajectory Conformal Risk Control for Reliable Tool-Using LLM Agents"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Mariam Zakaria Moussa Ali" }
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "pydantic>=2.6.0",
+    "pyyaml>=6.0.1",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.27.0",
+    "requests>=2.31.0",
+    "matplotlib>=3.8.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.4.0",
+    "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+    "jupytext>=1.16.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Ablation study on faithfulness weight $\beta$ at target risk $\alpha = 0.10$.}
+\label{tab:ablation}
+\begin{tabular}{ccccc}
+\toprule
+Weight $\beta$ & Empirical Risk $\downarrow$ & Abstention Rate $\downarrow$ & Auto. Precision $\uparrow$ & Write Error $\downarrow$ \\
+\midrule
+0.00 & 0.097 $\pm$ 0.020 & 0.460 $\pm$ 0.149 & 0.714 & 0.083 \\
+0.25 & 0.101 $\pm$ 0.022 & 0.228 $\pm$ 0.024 & 0.801 & 0.087 \\
+0.50 & 0.094 $\pm$ 0.020 & 0.234 $\pm$ 0.023 & 0.807 & 0.081 \\
+0.75 & 0.099 $\pm$ 0.024 & 0.243 $\pm$ 0.026 & 0.811 & 0.088 \\
+1.00 & 0.101 $\pm$ 0.018 & 0.254 $\pm$ 0.022 & 0.818 & 0.092 \\
+\bottomrule
+\end{tabular}
+\end{table}

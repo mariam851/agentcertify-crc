@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{Live \texttt{Qwen2.5-7B-Instruct} evaluation on BFCL ($n=180$: 60 simple, 60 multiple, 60 irrelevance; 100 random 40/60 splits; binary task-failure loss $L_i \in \{0,1\}$). Model-initiated \texttt{ABSTAIN} calls bypass execution auditing. Bold indicates empirical risk $\le \alpha$.}
+\label{tab:live_bfcl}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Method & Target $\alpha$ & Empirical Risk $\downarrow$ & Guardrail Abst. $\downarrow$ & Exec. Precision $\uparrow$ & Avg. $\hat{\lambda}$ \\
+\midrule
+Vanilla Qwen2.5-7B & 0.05 & 0.178 $\pm$ 0.023 & 0.000 $\pm$ 0.000 & 0.790 & 1.000 \\
+Uncertainty-Only CRC ($\beta=0$) & 0.05 & \textbf{0.040 $\pm$ 0.031} & 0.590 $\pm$ 0.088 & 0.864 & 0.026 \\
+AgentCertify-CRC ($\beta=0.5$, $F_{\text{cf}}$) & 0.05 & \textbf{0.033 $\pm$ 0.027} & 0.632 $\pm$ 0.102 & 0.869 & 0.133 \\
+Faithfulness-Only CRC ($\beta=1.0$, $F_{\text{cf}}$) & 0.05 & \textbf{0.033 $\pm$ 0.024} & 0.612 $\pm$ 0.140 & 0.863 & 0.197 \\
+Vanilla Qwen2.5-7B & 0.10 & 0.186 $\pm$ 0.023 & 0.000 $\pm$ 0.000 & 0.782 & 1.000 \\
+Uncertainty-Only CRC ($\beta=0$) & 0.10 & \textbf{0.096 $\pm$ 0.043} & 0.403 $\pm$ 0.096 & 0.796 & 0.196 \\
+AgentCertify-CRC ($\beta=0.5$, $F_{\text{cf}}$) & 0.10 & \textbf{0.098 $\pm$ 0.041} & 0.354 $\pm$ 0.136 & 0.810 & 0.380 \\
+Faithfulness-Only CRC ($\beta=1.0$, $F_{\text{cf}}$) & 0.10 & \textbf{0.087 $\pm$ 0.040} & 0.317 $\pm$ 0.101 & 0.843 & 0.465 \\
+Vanilla Qwen2.5-7B & 0.15 & 0.186 $\pm$ 0.025 & 0.000 $\pm$ 0.000 & 0.782 & 1.000 \\
+Uncertainty-Only CRC ($\beta=0$) & 0.15 & \textbf{0.142 $\pm$ 0.051} & 0.219 $\pm$ 0.146 & 0.782 & 0.496 \\
+AgentCertify-CRC ($\beta=0.5$, $F_{\text{cf}}$) & 0.15 & \textbf{0.140 $\pm$ 0.051} & 0.166 $\pm$ 0.131 & 0.801 & 0.568 \\
+Faithfulness-Only CRC ($\beta=1.0$, $F_{\text{cf}}$) & 0.15 & \textbf{0.128 $\pm$ 0.057} & 0.178 $\pm$ 0.116 & 0.818 & 0.675 \\
+\bottomrule
+\end{tabular}}
+\end{table}

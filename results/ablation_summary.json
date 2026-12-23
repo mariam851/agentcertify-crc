@@ -1,0 +1,52 @@
+[
+  {
+    "beta": 0.0,
+    "alpha": 0.1,
+    "risk_mean": 0.09671666666666667,
+    "risk_std": 0.0201486903351613,
+    "abstention_mean": 0.4597083333333334,
+    "abstention_std": 0.14908960416288067,
+    "precision_mean": 0.7142837097238751,
+    "write_err_mean": 0.08329166666666668
+  },
+  {
+    "beta": 0.25,
+    "alpha": 0.1,
+    "risk_mean": 0.10064999999999999,
+    "risk_std": 0.021899099423390807,
+    "abstention_mean": 0.2278333333333333,
+    "abstention_std": 0.023664906037797355,
+    "precision_mean": 0.8007920567025302,
+    "write_err_mean": 0.08720833333333335
+  },
+  {
+    "beta": 0.5,
+    "alpha": 0.1,
+    "risk_mean": 0.09440833333333336,
+    "risk_std": 0.020224793983293545,
+    "abstention_mean": 0.23445833333333332,
+    "abstention_std": 0.023113585771624066,
+    "precision_mean": 0.8068662444046345,
+    "write_err_mean": 0.08091666666666665
+  },
+  {
+    "beta": 0.75,
+    "alpha": 0.1,
+    "risk_mean": 0.09912499999999999,
+    "risk_std": 0.023828853017111653,
+    "abstention_mean": 0.24275,
+    "abstention_std": 0.026451738023132707,
+    "precision_mean": 0.8113929079440595,
+    "write_err_mean": 0.088
+  },
+  {
+    "beta": 1.0,
+    "alpha": 0.1,
+    "risk_mean": 0.10069999999999998,
+    "risk_std": 0.018450654911592344,
+    "abstention_mean": 0.2539166666666667,
+    "abstention_std": 0.02152453380576582,
+    "precision_mean": 0.8178846610890175,
+    "write_err_mean": 0.09179166666666667
+  }
+]
